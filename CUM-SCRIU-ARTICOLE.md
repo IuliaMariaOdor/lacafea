@@ -59,8 +59,12 @@ Ce se măsoară automat: fiecare pagină vizitată (inclusiv navigarea între ar
 Cele mai citite articole: Rapoarte → Implicare → Pagini și ecrane.
 Câți vin de pe Facebook: Rapoarte → Achiziție → Achiziția traficului.
 
-Cookie-uri (GDPR): vizitatorii văd un banner Accept / Refuz. Până acceptă, Google primește
-doar date anonime, fără cookie-uri. Alegerea se poate schimba din footer („Setări cookie-uri”).
+Cookie-uri (GDPR): vizitatorii văd un banner Accept / Refuz. Până acceptă, Google Analytics
+nu se încarcă deloc și nu primește nimic. Alegerea se poate schimba din footer („Setări cookie-uri”);
+la „Refuz” măsurarea se oprește și cookie-urile _ga se șterg.
+În Google Analytics, la Admin → Colectarea datelor → Păstrarea datelor, lasă perioada de 2 luni
+(așa scrie în Politica de confidențialitate). Dacă o schimbi, modifică și textul din
+`src/pages/privacyPolicy.js`.
 Când activezi mesajul de consimțământ din AdSense, pune `ownCookieBanner: false` în `site.js`.
 
 Sfat Facebook: la link-urile postate pe pagina de Facebook adaugă la final

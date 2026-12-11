@@ -158,6 +158,9 @@ button { font: inherit; cursor: pointer; }
 .static-page { max-width: 720px; margin: 0 auto; font-size: 1.05rem; }
 .static-page h1 { font-family: var(--serif); font-size: 2.2rem; }
 .static-page a { color: var(--brand); font-weight: 600; }
+.static-page h2 { font-family: var(--serif); font-size: 1.4rem; margin: 2rem 0 .6rem; }
+.static-page ul { padding-left: 1.3rem; }
+.static-page li { margin-bottom: .4rem; }
 
 /* ============ Footer ============ */
 .footer { background: #1d1d1f; color: #cfcfd4; padding: 40px 0 20px; margin-top: 40px; }

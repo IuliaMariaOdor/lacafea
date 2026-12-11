@@ -11,6 +11,12 @@ export const SITE = {
   // Adresa finală a site-ului (fără "/" la final). Folosită pentru Facebook, Google și sitemap.
   url: 'https://www.lacafea.com',
 
+  // Cine deține site-ul (obligatoriu conform Legii 365/2002 și GDPR)
+  owner: {
+    name: 'Iulia Crețu',
+    address: 'Armeniș nr. 6, Moșnița Nouă, județul Timiș',
+  },
+
   facebookPage: 'https://www.facebook.com/',
   contactEmail: 'contact@lacafea.com',
 

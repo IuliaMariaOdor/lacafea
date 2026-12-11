@@ -24,8 +24,12 @@ export default function CookieBanner() {
   return (
     <div className="cookie-banner" role="dialog" aria-label="Acord cookie-uri">
       <p>
-        Folosim cookie-uri pentru statistici și pentru afișarea reclamelor, ca să putem oferi
-        conținut gratuit. Detalii în <Link to="/confidentialitate">Politica de confidențialitate</Link>.
+        {SITE.adsense.client
+          ? (analyticsEnabled
+            ? 'Folosim cookie-uri pentru statistici și pentru afișarea reclamelor, ca să putem oferi conținut gratuit.'
+            : 'Folosim cookie-uri pentru afișarea reclamelor, ca să putem oferi conținut gratuit.')
+          : 'Folosim cookie-uri pentru statistici, ca să aflăm ce articole vă plac. Se activează doar dacă apăsați „Accept”.'}
+        {' '}Detalii în <Link to="/confidentialitate">Politica de confidențialitate</Link>.
       </p>
       <div className="cookie-actions">
         <button className="cookie-deny" onClick={() => choose(false)}>Refuz</button>

@@ -1,5 +1,6 @@
 import { SITE } from '../config/site.js';
 import { useSeo } from '../lib/useSeo.js';
+import { privacyPolicy } from './privacyPolicy.js';
 
 // Paginile "Despre", "Contact" și "Confidențialitate" sunt cerute de Google AdSense la aprobare.
 // Textele de mai jos sunt un punct de pornire – adaptează-le la situația ta reală.
@@ -16,18 +17,23 @@ const PAGES = {
     body: [
       `Pentru sugestii, colaborări sau publicitate ne poți scrie la adresa: ${SITE.contactEmail}.`,
       'Ne poți găsi și pe pagina noastră de Facebook, unde publicăm zilnic cele mai noi articole.',
+      `Site-ul ${SITE.name} este administrat de ${SITE.owner.name}, cu adresa ${SITE.owner.address}, România. E-mail: ${SITE.contactEmail}.`,
     ],
   },
   confidentialitate: {
     title: 'Politica de confidențialitate',
-    body: [
-      `Această pagină descrie modul în care ${SITE.name} colectează și folosește datele vizitatorilor.`,
-      'Cookie-uri și publicitate: site-ul afișează reclame furnizate de terți, inclusiv Google. Google și partenerii săi folosesc cookie-uri pentru a afișa reclame pe baza vizitelor anterioare pe acest site sau pe alte site-uri. Poți dezactiva reclamele personalizate din Setările pentru anunțuri Google (adssettings.google.com).',
-      'Statistici: putem folosi instrumente de analiză a traficului (de exemplu Google Analytics) pentru a înțelege ce articole sunt citite. Datele sunt agregate și anonime.',
-      'Drepturile tale (GDPR): ai dreptul de acces, rectificare, ștergere și opoziție privind datele tale. Pentru orice solicitare, scrie-ne la ' + SITE.contactEmail + '.',
-    ],
+    // Textul complet e în privacyPolicy.js
+    body: privacyPolicy(),
   },
 };
+
+// Un bloc poate fi: text (paragraf), { h: 'subtitlu' } sau { list: ['...', '...'] }
+function Block({ b }) {
+  if (typeof b === 'string') return <p>{b}</p>;
+  if (b.h) return <h2>{b.h}</h2>;
+  if (b.list) return <ul>{b.list.map((li, i) => <li key={i}>{li}</li>)}</ul>;
+  return null;
+}
 
 export default function StaticPage({ page }) {
   const p = PAGES[page];
@@ -35,7 +41,7 @@ export default function StaticPage({ page }) {
   return (
     <div className="static-page">
       <h1>{p.title}</h1>
-      {p.body.map((t, i) => <p key={i}>{t}</p>)}
+      {p.body.map((b, i) => <Block key={i} b={b} />)}
     </div>
   );
 }
