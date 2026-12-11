@@ -1,0 +1,44 @@
+// Citește un fișier de articol (.md): antetul dintre "---" și textul de dedesubt.
+// Fișierul este folosit atât de site (browser) cât și de scriptul de build (Node).
+
+export function parseArticle(raw) {
+  const text = raw.replace(/\r\n/g, '\n').replace(/^﻿/, '');
+  const match = text.match(/^---\n([\s\S]*?)\n---\n?([\s\S]*)$/);
+  if (!match) return { meta: {}, body: text.trim() };
+
+  const meta = {};
+  for (const line of match[1].split('\n')) {
+    const i = line.indexOf(':');
+    if (i === -1) continue;
+    const key = line.slice(0, i).trim();
+    let value = line.slice(i + 1).trim();
+    if (/^(['"]).*\1$/.test(value)) value = value.slice(1, -1);
+    if (key) meta[key] = value;
+  }
+  return { meta, body: match[2].trim() };
+}
+
+// Primele propoziții din text, fără formatare – pentru descrieri și Facebook.
+export function makeExcerpt(body, max = 160) {
+  const plain = body
+    .split(/\n\s*\n/)
+    .filter((b) => !/^(#|-|>)/.test(b.trim()))
+    .join(' ')
+    .replace(/\*\*/g, '')
+    .replace(/\s+/g, ' ')
+    .trim();
+  if (plain.length <= max) return plain;
+  return plain.slice(0, plain.lastIndexOf(' ', max)) + '…';
+}
+
+export function readingTime(body) {
+  const words = body.split(/\s+/).length;
+  return Math.max(1, Math.round(words / 200));
+}
+
+// Un articol cu data în viitor nu apare pe site până în ziua respectivă (programare).
+export function isPublished(meta, today = new Date()) {
+  if (meta.ascuns === 'da') return false;
+  if (!meta.data) return true;
+  return new Date(meta.data) <= today;
+}

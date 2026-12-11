@@ -1,0 +1,2 @@
+# Înlocuiește pub-0000000000000000 cu ID-ul tău de editor AdSense și șterge "#" de la începutul liniei de mai jos.
+# google.com, pub-0000000000000000, DIRECT, f08c47fec0942fa0
