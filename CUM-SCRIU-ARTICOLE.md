@@ -26,6 +26,19 @@ Scrie autorul în rândul `credit_foto: Numele fotografului / Unsplash` – apar
 Programare: un articol cu data în viitor apare pe site abia în ziua respectivă (după un nou build).
 Ascundere: adaugă rândul `ascuns: da` în antet.
 
+Rețete: adaugă în antet rândurile de mai jos, iar sus în articol apare caseta cu timpi și porții
+(cele care lipsesc nu se afișează):
+```
+pregatire: 30 min
+gatire: 1 h 15 min
+asteptare: 2 h
+portii: 6
+categorie_reteta: Desert
+```
+Scrie ingredientele ca listă cu `- ` sub titlul `## Ingrediente`, iar pașii ca listă numerotată
+(`1. `) sub un titlu care conține „preparare” (ex. `## Mod de preparare`). Așa Google poate afișa
+rețeta cu timpi și poză în rezultatele căutării.
+
 ## Formatarea textului
 | Scrii                      | Obții                     |
 |----------------------------|---------------------------|

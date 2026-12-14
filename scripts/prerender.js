@@ -8,7 +8,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import sharp from 'sharp';
-import { parseArticle, makeExcerpt, isPublished } from '../src/lib/frontmatter.js';
+import { parseArticle, makeExcerpt, isPublished, recipeInfo, recipeParts, parseMinutes, isoDuration } from '../src/lib/frontmatter.js';
 import { SITE } from '../src/config/site.js';
 import { CATEGORIES } from '../src/config/categories.js';
 
@@ -38,6 +38,35 @@ async function shareImage(imagine, category, slug) {
   fs.mkdirSync(path.join(dist, 'og', category), { recursive: true });
   await sharp(src).resize(1200, 630, { fit: 'cover', position: 'attention' }).jpeg({ quality: 80, mozjpeg: true }).toFile(path.join(dist, out));
   return out;
+}
+
+// Datele de rețetă pentru Google (schema.org/Recipe): pot face rețeta să apară în căutări
+// cu poză, timp de preparare și porții.
+function recipeJsonLd(meta, body, description, urlPath) {
+  const r = recipeInfo(meta);
+  const { ingredients, steps } = recipeParts(body);
+  const prep = parseMinutes(r.prep);
+  const cook = parseMinutes(r.cook);
+  const wait = parseMinutes(r.wait);
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'Recipe',
+    name: meta.titlu,
+    description,
+    image: [abs(meta.imagine)],
+    datePublished: meta.data,
+    author: { '@type': 'Person', name: SITE.owner.name },
+    publisher: { '@type': 'Organization', name: SITE.name },
+    mainEntityOfPage: SITE.url + urlPath,
+    recipeCategory: meta.categorie_reteta || undefined,
+    recipeCuisine: 'românească',
+    ...(prep && { prepTime: isoDuration(prep) }),
+    ...(cook && { cookTime: isoDuration(cook) }),
+    ...((prep || cook || wait) && { totalTime: isoDuration(prep + cook + wait) }),
+    ...(r.servings && { recipeYield: r.servings }),
+    ...(ingredients.length && { recipeIngredient: ingredients }),
+    ...(steps.length && { recipeInstructions: steps.map((text) => ({ '@type': 'HowToStep', text })) }),
+  };
 }
 
 function page({ urlPath, title, description, image, type = 'website', jsonLd }) {
@@ -103,7 +132,7 @@ for (const cat of CATEGORIES) {
       description,
       image: await shareImage(meta.imagine, cat.slug, slug),
       type: 'article',
-      jsonLd: {
+      jsonLd: recipeInfo(meta) ? recipeJsonLd(meta, body, description, urlPath) : {
         '@context': 'https://schema.org',
         '@type': 'Article',
         headline: meta.titlu,

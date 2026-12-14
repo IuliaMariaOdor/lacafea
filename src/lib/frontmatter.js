@@ -36,6 +36,50 @@ export function readingTime(body) {
   return Math.max(1, Math.round(words / 200));
 }
 
+// ---------- Rețete ----------
+// În antetul unei rețete pot apărea: pregatire, gatire, asteptare (dospire, răcire...) și portii.
+// Timpii se scriu ca „45 min”, „2 h” sau „1 h 30 min”.
+
+export function parseMinutes(text = '') {
+  const h = /(\d+(?:[.,]\d+)?)\s*(?:h|ore|oră|ora)\b/i.exec(text);
+  const m = /(\d+)\s*min/i.exec(text);
+  if (!h && !m) return 0;
+  return Math.round((h ? parseFloat(h[1].replace(',', '.')) * 60 : 0) + (m ? parseInt(m[1], 10) : 0));
+}
+
+// 90 → "PT1H30M" (formatul cerut de Google pentru timpii rețetelor)
+export function isoDuration(minutes) {
+  const h = Math.floor(minutes / 60);
+  const m = minutes % 60;
+  return `PT${h ? h + 'H' : ''}${m || !h ? m + 'M' : ''}`;
+}
+
+export function recipeInfo(meta) {
+  if (!meta.pregatire && !meta.gatire && !meta.portii) return null;
+  return {
+    prep: meta.pregatire || '',
+    cook: meta.gatire || '',
+    wait: meta.asteptare || '',
+    servings: meta.portii || '',
+  };
+}
+
+// Ingredientele (listele de sub „## Ingrediente”) și pașii (listele numerotate de sub
+// „## Mod de preparare”), pentru datele de rețetă citite de Google.
+export function recipeParts(body) {
+  const ingredients = [];
+  const steps = [];
+  let section = '';
+  for (const raw of body.split('\n')) {
+    const line = raw.trim();
+    if (line.startsWith('## ')) section = line.slice(3).toLowerCase();
+    const clean = (s) => s.replace(/\*\*/g, '').trim();
+    if (section.startsWith('ingrediente') && line.startsWith('- ')) ingredients.push(clean(line.slice(2)));
+    if (section.includes('preparare') && /^\d+\. /.test(line)) steps.push(clean(line.replace(/^\d+\. /, '')));
+  }
+  return { ingredients, steps };
+}
+
 // Un articol cu data în viitor nu apare pe site până în ziua respectivă (programare).
 export function isPublished(meta, today = new Date()) {
   if (meta.ascuns === 'da') return false;

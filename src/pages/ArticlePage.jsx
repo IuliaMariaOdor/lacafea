@@ -28,6 +28,26 @@ function useArticleBody(article) {
   return loaded.article === article ? loaded.body : null;
 }
 
+// Caseta de la începutul rețetelor: timp de pregătire, gătire, așteptare și porții.
+function RecipeBox({ recipe }) {
+  const items = [
+    ['Pregătire', recipe.prep],
+    ['Gătire', recipe.cook],
+    ['Așteptare', recipe.wait],
+    ['Porții', recipe.servings],
+  ].filter(([, v]) => v);
+  return (
+    <dl className="recipe-box">
+      {items.map(([label, value]) => (
+        <div key={label}>
+          <dt>{label}</dt>
+          <dd>{value}</dd>
+        </div>
+      ))}
+    </dl>
+  );
+}
+
 export default function ArticlePage() {
   const { category, slug } = useParams();
   const article = getArticle(category, slug);
@@ -47,6 +67,7 @@ export default function ArticlePage() {
         <div className="article-meta">
           {formatDate(article.date)} · {article.readingTime} min de citit
         </div>
+        {article.recipe && <RecipeBox recipe={article.recipe} />}
         <figure className="article-hero">
           <img src={article.image} alt={article.title} width="1200" height="675" fetchPriority="high" />
           {article.imageCredit && <figcaption>Foto: {article.imageCredit}</figcaption>}

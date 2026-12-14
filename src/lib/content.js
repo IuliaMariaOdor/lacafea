@@ -9,7 +9,7 @@ const metas = import.meta.glob('../content/*/*.md', { query: '?meta', import: 'd
 const bodies = import.meta.glob('../content/*/*.md', { query: '?raw', import: 'default' });
 
 export const ARTICLES = Object.entries(metas)
-  .map(([path, { meta, excerpt, readingTime }]) => {
+  .map(([path, { meta, excerpt, readingTime, recipe }]) => {
     const [, category, file] = path.match(/content\/([^/]+)\/([^/]+)\.md$/);
     if (!getCategory(category) || !isPublished(meta)) return null;
     return {
@@ -21,6 +21,7 @@ export const ARTICLES = Object.entries(metas)
       date: meta.data || '',
       description: meta.descriere || excerpt,
       readingTime,
+      recipe, // pentru rețete: { prep, cook, wait, servings }, altfel null
       loadBody: () => bodies[path]().then((raw) => parseArticle(raw).body),
     };
   })

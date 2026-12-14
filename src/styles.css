@@ -138,6 +138,16 @@ button { font: inherit; cursor: pointer; }
 .article-body strong { font-weight: 700; }
 .article-loading { min-height: 60vh; }
 
+/* Caseta cu timpi și porții, la începutul rețetelor */
+.recipe-box {
+  display: flex; flex-wrap: wrap; gap: 8px 28px;
+  margin: 0 0 20px; padding: 14px 20px;
+  background: var(--soft); border-left: 4px solid var(--accent); border-radius: 0 var(--radius) var(--radius) 0;
+}
+.recipe-box div { display: flex; flex-direction: column; }
+.recipe-box dt { font-size: .75rem; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
+.recipe-box dd { margin: 2px 0 0; font-weight: 700; font-size: 1.05rem; }
+
 .share { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 32px 0; padding: 16px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
 .share span { font-weight: 600; margin-right: 4px; }
 .share a, .share button { border: 0; border-radius: 999px; padding: 8px 16px; font-size: .85rem; font-weight: 600; color: #fff; }
