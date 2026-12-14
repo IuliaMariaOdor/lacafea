@@ -39,7 +39,7 @@ export const SITE = {
   //   slots:  ID-urile blocurilor de anunțuri create în AdSense
   // Cât timp sunt goale, în modul dev se afișează doar un chenar gri "Spațiu publicitar".
   adsense: {
-    client: '',
+    client: 'ca-pub-4598485140430994',
     slots: {
       top: '',       // sub meniu, pe toate paginile
       inArticle: '', // în textul articolelor

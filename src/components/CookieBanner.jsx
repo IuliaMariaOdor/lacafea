@@ -5,7 +5,9 @@ import { analyticsEnabled, getConsent, setConsent } from '../lib/analytics.js';
 
 // Banner de acord pentru cookie-uri. Poate fi redeschis din footer ("Setări cookie-uri").
 export default function CookieBanner() {
-  const needed = SITE.ownCookieBanner && (analyticsEnabled || Boolean(SITE.adsense.client));
+  // Reclamele contează abia când există blocuri de anunțuri, nu doar ID-ul de editor (pus la verificarea contului).
+  const adsActive = Boolean(SITE.adsense.client) && Object.values(SITE.adsense.slots).some(Boolean);
+  const needed = SITE.ownCookieBanner && (analyticsEnabled || adsActive);
   const [open, setOpen] = useState(() => needed && !getConsent());
 
   useEffect(() => {
@@ -24,7 +26,7 @@ export default function CookieBanner() {
   return (
     <div className="cookie-banner" role="dialog" aria-label="Acord cookie-uri">
       <p>
-        {SITE.adsense.client
+        {adsActive
           ? (analyticsEnabled
             ? 'Folosim cookie-uri pentru statistici și pentru afișarea reclamelor, ca să putem oferi conținut gratuit.'
             : 'Folosim cookie-uri pentru afișarea reclamelor, ca să putem oferi conținut gratuit.')
