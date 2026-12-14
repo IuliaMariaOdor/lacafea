@@ -1,6 +1,7 @@
 ---
 titlu: Horoscopul săptămânii: ce aduc astrele fiecărei zodii
-imagine: https://picsum.photos/seed/horoscop-saptamana/1200/675
+imagine: /images/horoscop-saptamanal.jpg
+credit_foto: Olena Bohovyk / Unsplash
 data: 2026-12-11
 descriere: Previziuni pentru dragoste, bani și sănătate. Află ce te așteaptă în această săptămână, în funcție de zodia ta.
 ---

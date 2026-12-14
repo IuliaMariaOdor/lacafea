@@ -1,6 +1,7 @@
 ---
 titlu: 8 plante de interior care cresc frumos chiar și în camerele cu puțină lumină
-imagine: https://picsum.photos/seed/plante-interior/1200/675
+imagine: /images/plante-de-interior-fara-lumina.jpg
+credit_foto: Tuccera LLC / Unsplash
 data: 2026-12-07
 descriere: Ai un apartament întunecos? Aceste plante rezistă fără soare direct și au nevoie de îngrijire minimă.
 ---

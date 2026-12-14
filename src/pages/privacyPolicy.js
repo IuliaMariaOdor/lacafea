@@ -8,7 +8,7 @@ import { SITE } from '../config/site.js';
 //  Când schimbi ceva aici, actualizează și data de mai jos.
 // ============================================================
 
-export const PRIVACY_UPDATED = '11 decembrie 2026';
+export const PRIVACY_UPDATED = '14 decembrie 2026';
 
 // Formatul blocurilor: text simplu = paragraf, { h } = subtitlu, { list } = listă cu buline.
 export function privacyPolicy() {
@@ -31,19 +31,17 @@ export function privacyPolicy() {
     'Când accesezi o pagină, serverul care găzduiește site-ul primește automat date tehnice: adresa IP, tipul de browser și de dispozitiv, pagina accesată, data și ora. Aceste date sunt necesare pentru ca pagina să îți fie afișată și pentru protecția site-ului împotriva atacurilor.',
     'Temei legal: interesul nostru legitim de a funcționa în siguranță (art. 6 alin. (1) lit. f) GDPR). Datele sunt păstrate de furnizorul de găzduire pentru o perioadă scurtă, conform politicilor proprii, și nu le folosim pentru a te identifica.',
 
-    { h: '2.2. Fonturi și imagini de la furnizori externi' },
-    'Pentru afișarea paginilor, browserul tău încarcă fonturi de la Google Fonts (Google Ireland Limited) și unele imagini de la furnizori externi (picsum.photos). La încărcare, acești furnizori primesc adresa ta IP și date despre browser.',
-    'Temei legal: interesul nostru legitim de a afișa corect site-ul (art. 6 alin. (1) lit. f) GDPR). Nu le transmitem alte date despre tine.',
+    'Fonturile și imaginile sunt găzduite chiar pe site, deci afișarea paginilor nu trimite date către alți furnizori (de exemplu Google Fonts).',
 
-    { h: '2.3. Mesajele pe care ni le trimiți' },
+    { h: '2.2. Mesajele pe care ni le trimiți' },
     `Dacă ne scrii la ${SITE.contactEmail}, prelucrăm adresa ta de e-mail, numele (dacă îl menționezi) și conținutul mesajului, ca să îți putem răspunde.`,
     'Temei legal: interesul nostru legitim de a răspunde solicitărilor (art. 6 alin. (1) lit. f) GDPR) sau, pentru cererile privind datele tale, îndeplinirea unei obligații legale (art. 6 alin. (1) lit. c) GDPR). Păstrăm mesajele cel mult 2 ani de la ultima corespondență, apoi le ștergem.',
 
-    { h: '2.4. Alegerea ta privind cookie-urile' },
+    { h: '2.3. Alegerea ta privind cookie-urile' },
     `Site-ul salvează în browserul tău (prin „localStorage”) o singură informație: dacă ai acceptat sau ai refuzat cookie-urile${usesCookies ? '' : ', atunci când această opțiune este disponibilă'}. Este necesară ca să nu te întrebăm la fiecare vizită și nu necesită acord (art. 4 alin. (6) din Legea nr. 506/2004). Rămâne salvată până când ștergi datele browserului.`,
 
     ...(analytics ? [
-      { h: '2.5. Statistici de trafic (Google Analytics)' },
+      { h: '2.4. Statistici de trafic (Google Analytics)' },
       'Folosim Google Analytics 4, furnizat de Google Ireland Limited, ca să aflăm câte persoane citesc site-ul, ce articole sunt cele mai citite și de unde vin vizitatorii (de exemplu, de pe Facebook).',
       'Google Analytics se încarcă NUMAI după ce apeși „Accept” în bannerul de cookie-uri. Dacă refuzi sau nu alegi nimic, nu se încarcă deloc și nu se trimite nicio informație către Google.',
       'Ce se colectează după ce accepți:',
@@ -59,7 +57,7 @@ export function privacyPolicy() {
     ] : []),
 
     ...(ads ? [
-      { h: `${analytics ? '2.6' : '2.5'}. Reclame (Google AdSense)` },
+      { h: `${analytics ? '2.5' : '2.4'}. Reclame (Google AdSense)` },
       'Site-ul afișează reclame prin Google AdSense, furnizat de Google Ireland Limited. Reclamele sunt marcate cu eticheta „Publicitate”.',
       'Cu acordul tău, Google și partenerii săi folosesc cookie-uri și identificatori ca să afișeze reclame potrivite intereselor tale, pe baza vizitelor tale pe acest site și pe alte site-uri, și ca să măsoare eficiența reclamelor. Dacă nu îți dai acordul, Google poate afișa reclame nepersonalizate, care folosesc doar informații generale, precum pagina citită și localizarea aproximativă.',
       'Pentru reclame, Google acționează ca operator independent. Detalii despre modul în care Google folosește datele: policies.google.com/technologies/partner-sites. Poți dezactiva reclamele personalizate din adssettings.google.com.',
@@ -70,13 +68,13 @@ export function privacyPolicy() {
     'Nu vindem și nu închiriem datele tale. Datele ajung doar la furnizorii care ne ajută să funcționăm:',
     { list: [
       'Vercel Inc. (SUA) – găzduirea site-ului;',
-      'Google Ireland Limited / Google LLC (SUA) – fonturi' + (analytics ? ', statistici de trafic' : '') + (ads ? ', reclame' : '') + ';',
-      'furnizorul serviciului nostru de e-mail – pentru mesajele trimise la adresa de contact.',
+      ...(usesCookies ? ['Google Ireland Limited / Google LLC (SUA) – ' + [analytics && 'statistici de trafic', ads && 'reclame'].filter(Boolean).join(', ') + ', doar cu acordul tău;'] : []),
+      'Zoho Corporation B.V. (Olanda), furnizorul serviciului nostru de e-mail (Zoho Mail), cu datele stocate în Uniunea Europeană – pentru mesajele trimise la adresa de contact.',
     ] },
     'Putem transmite date autorităților doar dacă legea ne obligă.',
 
     { h: '4. Transferul datelor în afara Uniunii Europene' },
-    'Unii furnizori (Vercel, Google) pot prelucra date în Statele Unite. Aceste transferuri se fac în baza Cadrului UE-SUA privind protecția datelor (EU-U.S. Data Privacy Framework), pentru companiile certificate, sau a clauzelor contractuale standard aprobate de Comisia Europeană, care asigură un nivel de protecție echivalent celui din UE.',
+    `Unii furnizori (${usesCookies ? 'Vercel, Google' : 'Vercel'}) pot prelucra date în Statele Unite. Aceste transferuri se fac în baza Cadrului UE-SUA privind protecția datelor (EU-U.S. Data Privacy Framework), pentru companiile certificate, sau a clauzelor contractuale standard aprobate de Comisia Europeană, care asigură un nivel de protecție echivalent celui din UE.`,
 
     { h: '5. Drepturile tale' },
     'Conform GDPR, ai următoarele drepturi:',

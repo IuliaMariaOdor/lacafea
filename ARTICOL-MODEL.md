@@ -1,6 +1,7 @@
 ---
 titlu: Titlul articolului, scris atractiv
 imagine: /images/numele-pozei.jpg
+credit_foto: Numele fotografului / Unsplash
 data: 2026-12-15
 descriere: O frază scurtă (max. 160 caractere) care apare pe Google și pe Facebook. Dacă lipsește, se ia automat din text.
 ---

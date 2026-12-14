@@ -1,6 +1,7 @@
 ---
 titlu: Culorile care te fac să arăți mai odihnită și mai luminoasă
-imagine: https://picsum.photos/seed/culori-fashion/1200/675
+imagine: /images/culori-care-iti-lumineaza-tenul.jpg
+credit_foto: Ufoma Ojo / Unsplash
 data: 2026-12-04
 descriere: Unele culori purtate lângă față luminează tenul, altele îl obosesc. Află cum le alegi pe cele potrivite pentru tine.
 ---

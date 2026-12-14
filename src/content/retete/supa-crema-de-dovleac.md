@@ -1,6 +1,7 @@
 ---
 titlu: Supă cremă de dovleac, rețeta simplă care încălzește serile de iarnă
-imagine: https://picsum.photos/seed/supa-dovleac/1200/675
+imagine: /images/supa-crema-de-dovleac.jpg
+credit_foto: Elena Leya / Unsplash
 data: 2026-12-10
 descriere: O supă cremă catifelată, gata în 40 de minute, din ingrediente ieftine pe care le găsești în orice supermarket.
 ---

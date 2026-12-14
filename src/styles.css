@@ -124,6 +124,7 @@ button { font: inherit; cursor: pointer; }
 .article-meta { color: var(--muted); font-size: .85rem; margin-bottom: 20px; }
 .article-hero { margin: 0 -16px 24px; }
 .article-hero img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
+.article-hero figcaption { font-size: .78rem; color: var(--muted); text-align: right; margin-top: 6px; padding: 0 16px; }
 @media (min-width: 700px) { .article-hero { margin: 0 0 28px; } .article-hero img { border-radius: var(--radius); } }
 
 .article-body { font-size: 1.1rem; line-height: 1.75; }

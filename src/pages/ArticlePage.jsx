@@ -33,6 +33,7 @@ export default function ArticlePage() {
         </div>
         <figure className="article-hero">
           <img src={article.image} alt={article.title} width="1200" height="675" fetchPriority="high" />
+          {article.imageCredit && <figcaption>Foto: {article.imageCredit}</figcaption>}
         </figure>
 
         <ArticleBody body={article.body} />

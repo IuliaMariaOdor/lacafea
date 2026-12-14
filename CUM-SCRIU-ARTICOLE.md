@@ -17,6 +17,9 @@
 
 Pozele: pune-le în `public/images/` (de preferat .jpg sau .webp, lățime 1200px, format 16:9, sub 200 KB)
 și scrie în articol `imagine: /images/numele-pozei.jpg`.
+Folosește doar poze proprii sau gratuite de pe Unsplash ori Pexels (nu din Google Images – sunt protejate
+de drepturi de autor). Pe Unsplash, evită pozele marcate „Unsplash+” (sunt plătite).
+Scrie autorul în rândul `credit_foto: Numele fotografului / Unsplash` – apare sub poza din articol.
 
 Programare: un articol cu data în viitor apare pe site abia în ziua respectivă (după un nou build).
 Ascundere: adaugă rândul `ascuns: da` în antet.

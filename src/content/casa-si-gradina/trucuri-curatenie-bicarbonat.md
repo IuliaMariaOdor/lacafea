@@ -1,6 +1,7 @@
 ---
 titlu: 10 trucuri de curățenie cu bicarbonat și oțet care îți economisesc bani
-imagine: https://picsum.photos/seed/curatenie/1200/675
+imagine: /images/trucuri-curatenie-bicarbonat.jpg
+credit_foto: Pesce Huang / Unsplash
 data: 2026-12-02
 descriere: Două ingrediente ieftine din cămară pot înlocui jumătate din detergenții din casă. Iată cum le folosești corect.
 ---

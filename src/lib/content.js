@@ -18,6 +18,7 @@ export const ARTICLES = Object.entries(files)
       category,
       title: meta.titlu || file,
       image: meta.imagine || '',
+      imageCredit: meta.credit_foto || '',
       date: meta.data || '',
       description: meta.descriere || makeExcerpt(body),
       readingTime: readingTime(body),

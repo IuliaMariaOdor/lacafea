@@ -1,6 +1,7 @@
 ---
 titlu: Garderoba capsulă de iarnă: 15 piese cu care te îmbraci elegant toată luna
-imagine: https://picsum.photos/seed/garderoba-iarna/1200/675
+imagine: /images/garderoba-capsula-de-iarna.jpg
+credit_foto: Kamilla Isalieva / Unsplash
 data: 2026-12-09
 descriere: Cu doar 15 piese bine alese poți crea zeci de ținute de iarnă. Iată lista completă și cum le combini.
 ---
