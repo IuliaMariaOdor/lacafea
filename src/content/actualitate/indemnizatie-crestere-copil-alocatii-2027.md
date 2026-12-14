@@ -18,8 +18,10 @@ Legea intră în vigoare la trei zile după publicarea în Monitorul Oficial și
 Pe scurt, ce înseamnă:
 
 - **indemnizația se primește din nou întreagă**, fără reținerea de 10% aplicată începând cu veniturile din august 2025. Măsura îi privește și pe părinții aflați în concediu de acomodare, pentru adopție;
-- **se aplică automat**, inclusiv concediilor aflate deja în derulare. Nu trebuie depusă nicio cerere, iar calitatea de asigurat la sănătate se păstrează;
-- **nu se dau bani înapoi:** sumele reținute în 2025 și 2026 nu se returnează.
+- **cel mai probabil, nu e nevoie de nicio cerere:** CASS se reținea automat, direct din indemnizație, așa că ar trebui să înceteze tot automat, inclusiv pentru concediile aflate deja în derulare. Articolul Digi24 nu precizează însă explicit acest lucru;
+- **banii reținuți până acum, probabil, nu se mai recuperează:** legea se aplică doar de la drepturile din ianuarie 2027, iar Digi24 nu menționează vreo returnare a sumelor reținute în 2025 și 2026.
+
+Dacă ai nelămuriri despre situația ta, cel mai sigur răspuns îl primești de la agenția județeană pentru plăți și inspecție socială (AJPIS), care plătește indemnizația.
 
 Concret, un părinte care primește o indemnizație brută de 3.000 de lei pe lună încasa până acum 2.700 de lei, după reținerea de 10%. Din ianuarie va primi toți cei 3.000 de lei.
 
