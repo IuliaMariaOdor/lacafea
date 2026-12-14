@@ -1,12 +1,27 @@
 import { Fragment } from 'react';
+import { Link } from 'react-router-dom';
 import AdSlot from './AdSlot.jsx';
 import { SITE } from '../config/site.js';
 
 // Transformă **text** în text îngroșat
-function inline(text) {
+function bold(text, keyPrefix) {
   return text.split(/(\*\*[^*]+\*\*)/g).map((part, i) =>
-    part.startsWith('**') && part.endsWith('**') ? <strong key={i}>{part.slice(2, -2)}</strong> : part
+    part.startsWith('**') && part.endsWith('**') ? <strong key={`${keyPrefix}-${i}`}>{part.slice(2, -2)}</strong> : part
   );
+}
+
+// Transformă [text](/adresa) în link: adresele care încep cu „/” rămân pe site,
+// celelalte (https://...) se deschid într-o filă nouă.
+function inline(text) {
+  return text.split(/(\[[^\]]+\]\([^)\s]+\))/g).map((part, i) => {
+    const m = part.match(/^\[([^\]]+)\]\(([^)\s]+)\)$/);
+    if (!m) return <Fragment key={i}>{bold(part, i)}</Fragment>;
+    const [, label, href] = m;
+    if (href.startsWith('/')) return <Link key={i} to={href}>{bold(label, i)}</Link>;
+    if (/^https?:\/\//.test(href))
+      return <a key={i} href={href} target="_blank" rel="noopener noreferrer">{bold(label, i)}</a>;
+    return <Fragment key={i}>{bold(label, i)}</Fragment>;
+  });
 }
 
 function renderBlock(block, key) {
@@ -24,7 +39,8 @@ function renderBlock(block, key) {
 /**
  * Afișează textul articolului și inserează AUTOMAT reclame după fiecare N paragrafe.
  * Format text: paragrafe separate de un rând gol; "## " = subtitlu; "- " = listă;
- * "1. " = listă numerotată; "> " = citat evidențiat; **text** = îngroșat.
+ * "1. " = listă numerotată; "> " = citat evidențiat; **text** = îngroșat;
+ * [text](/categorie/articol) = link.
  */
 export default function ArticleBody({ body }) {
   const blocks = body.split(/\n\s*\n/).map((b) => b.trim()).filter(Boolean);

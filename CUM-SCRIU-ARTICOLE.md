@@ -48,6 +48,11 @@ rețeta cu timpi și poză în rezultatele căutării.
 | `1. pas`                   | listă numerotată          |
 | `> sfat`                   | chenar evidențiat         |
 | `**cuvânt**`               | text îngroșat             |
+| `[text](/horoscop/articol)` | link către alt articol de pe site |
+| `[text](https://...)`      | link către alt site (se deschide în filă nouă) |
+
+Adresa unui articol de pe site e `/categorie/numele-fisierului`, fără `.md`, de exemplu
+`[horoscopul săptămânii](/horoscop/horoscop-14-20-decembrie-2026)`.
 
 ## Setări generale
 Totul se modifică în `src/config/site.js` (nume, adresă, Facebook, e-mail, reclame)

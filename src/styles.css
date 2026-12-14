@@ -136,6 +136,8 @@ button { font: inherit; cursor: pointer; }
 .article-body li::marker { color: var(--accent); font-weight: 700; }
 .article-body blockquote { margin: 1.5em 0; padding: 14px 20px; background: var(--soft); border-left: 4px solid var(--accent); border-radius: 0 var(--radius) var(--radius) 0; font-weight: 500; }
 .article-body strong { font-weight: 700; }
+.article-body a { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; font-weight: 500; }
+.article-body a:hover { text-decoration-thickness: 2px; }
 .article-loading { min-height: 60vh; }
 
 /* Caseta cu timpi și porții, la începutul rețetelor */

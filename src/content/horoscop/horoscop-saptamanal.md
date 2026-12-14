@@ -5,7 +5,7 @@ credit_foto: Olena Bohovyk / Unsplash
 data: 2026-12-11
 descriere: Previziunile pentru săptămâna 7–13 decembrie 2026: dragoste, bani și stare de spirit pentru fiecare zodie.
 ---
-> Acesta este horoscopul săptămânii trecute (7–13 decembrie 2026). Horoscopul pentru săptămâna aceasta, 14–20 decembrie, îl găsești în categoria Horoscop.
+> Acesta este horoscopul săptămânii trecute (7–13 decembrie 2026). Pentru săptămâna aceasta, citește [horoscopul pentru 14–20 decembrie 2026](/horoscop/horoscop-14-20-decembrie-2026).
 
 Săptămâna 7–13 decembrie vine cu mesaje speciale de la astre pentru fiecare dintre noi. Iată ce trebuie să știi despre dragoste, bani și starea de spirit.
 

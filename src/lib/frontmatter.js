@@ -24,6 +24,7 @@ export function makeExcerpt(body, max = 160) {
     .split(/\n\s*\n/)
     .filter((b) => !/^(#|-|>)/.test(b.trim()))
     .join(' ')
+    .replace(/\[([^\]]+)\]\([^)]+\)/g, '$1')
     .replace(/\*\*/g, '')
     .replace(/\s+/g, ' ')
     .trim();
@@ -73,7 +74,7 @@ export function recipeParts(body) {
   for (const raw of body.split('\n')) {
     const line = raw.trim();
     if (line.startsWith('## ')) section = line.slice(3).toLowerCase();
-    const clean = (s) => s.replace(/\*\*/g, '').trim();
+    const clean = (s) => s.replace(/\[([^\]]+)\]\([^)]+\)/g, '$1').replace(/\*\*/g, '').trim();
     if (section.startsWith('ingrediente') && line.startsWith('- ')) ingredients.push(clean(line.slice(2)));
     if (section.includes('preparare') && /^\d+\. /.test(line)) steps.push(clean(line.replace(/^\d+\. /, '')));
   }
