@@ -20,6 +20,7 @@ export function useSeo({ title, description, image }) {
     setMeta('name', 'description', desc);
     setMeta('property', 'og:title', title || SITE.name);
     setMeta('property', 'og:description', desc);
-    if (image) setMeta('property', 'og:image', image);
+    const img = image || '/og-image.png';
+    setMeta('property', 'og:image', /^https?:\/\//.test(img) ? img : SITE.url + img);
   }, [title, description, image]);
 }

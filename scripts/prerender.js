@@ -18,6 +18,8 @@ const template = fs.readFileSync(path.join(dist, 'index.html'), 'utf8');
 
 const esc = (s = '') =>
   String(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+// Imaginea pentru distribuire când pagina nu are poză proprie (prima pagină, categorii). Vezi scripts/og-image.html.
+const DEFAULT_IMAGE = "/og-image.png";
 const abs = (u) => (!u ? '' : /^https?:\/\//.test(u) ? u : SITE.url + (u.startsWith('/') ? u : '/' + u));
 
 const adsTag = SITE.adsense.client
@@ -37,7 +39,9 @@ function page({ urlPath, title, description, image, type = 'website', jsonLd }) 
     `<meta property="og:description" content="${esc(description)}" />`,
     `<meta property="og:url" content="${esc(url)}" />`,
     `<meta property="og:locale" content="ro_RO" />`,
-    image && `<meta property="og:image" content="${esc(abs(image))}" />`,
+    `<meta property="og:image" content="${esc(abs(image || DEFAULT_IMAGE))}" />`,
+    !image && `<meta property="og:image:width" content="1200" />`,
+    !image && `<meta property="og:image:height" content="630" />`,
     `<meta name="twitter:card" content="summary_large_image" />`,
     jsonLd && `<script type="application/ld+json">${JSON.stringify(jsonLd).replace(/</g, '\\u003c')}</script>`,
   ].filter(Boolean).join('\n    ');

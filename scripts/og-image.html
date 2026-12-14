@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<!--
+  Imaginea care apare când cineva distribuie prima pagină sau o categorie pe Facebook.
+  Se transformă în public/og-image.png cu: npm run og-image
+  (Facebook nu acceptă SVG, de aceea imaginea e generată ca PNG, la 1200×630.)
+-->
+<html lang="ro">
+<head>
+<meta charset="UTF-8" />
+<style>
+  @font-face { font-family: 'Playfair Display'; font-weight: 800; src: url('../node_modules/@fontsource/playfair-display/files/playfair-display-latin-800-normal.woff2') format('woff2'); }
+  @font-face { font-family: 'Playfair Display'; font-weight: 800; src: url('../node_modules/@fontsource/playfair-display/files/playfair-display-latin-ext-800-normal.woff2') format('woff2'); unicode-range: U+0100-024F, U+0259, U+1E00-1EFF; }
+  @font-face { font-family: 'Inter'; font-weight: 500; src: url('../node_modules/@fontsource/inter/files/inter-latin-500-normal.woff2') format('woff2'); }
+  @font-face { font-family: 'Inter'; font-weight: 500; src: url('../node_modules/@fontsource/inter/files/inter-latin-ext-500-normal.woff2') format('woff2'); unicode-range: U+0100-024F, U+0259, U+1E00-1EFF; }
+  @font-face { font-family: 'Inter'; font-weight: 600; src: url('../node_modules/@fontsource/inter/files/inter-latin-600-normal.woff2') format('woff2'); }
+  @font-face { font-family: 'Inter'; font-weight: 600; src: url('../node_modules/@fontsource/inter/files/inter-latin-ext-600-normal.woff2') format('woff2'); unicode-range: U+0100-024F, U+0259, U+1E00-1EFF; }
+
+  html, body { margin: 0; width: 1200px; height: 630px; overflow: hidden; }
+  body {
+    background: #f7f6f4;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    font-family: 'Inter', sans-serif; color: #1d1d1f;
+    position: relative;
+  }
+  body::before, body::after { content: ''; position: absolute; left: 0; right: 0; height: 14px; background: #c2185b; }
+  body::before { top: 0; }
+  body::after { bottom: 0; }
+  .name {
+    display: flex; align-items: center; gap: 28px;
+    font-family: 'Playfair Display', serif; font-weight: 800; font-size: 150px; line-height: 1;
+    color: #c2185b;
+  }
+  .name svg { width: 150px; height: 150px; }
+  .tagline { margin-top: 30px; font-size: 40px; font-weight: 500; color: #6b6b70; }
+  .cats { margin-top: 56px; display: flex; gap: 14px; }
+  .cats span {
+    font-size: 24px; font-weight: 600; color: #c2185b;
+    border: 2px solid #e8b9cc; border-radius: 999px; padding: 8px 22px; background: #fff;
+  }
+</style>
+</head>
+<body>
+  <div class="name">
+    <svg viewBox="0 0 48 48" aria-hidden="true">
+      <g fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M8 20h24v10a10 10 0 0 1-10 10h-4A10 10 0 0 1 8 30z" />
+        <path d="M32 23h3a5 5 0 0 1 0 10h-3" />
+        <path d="M15 6c-2 3 2 5 0 8M23 6c-2 3 2 5 0 8" />
+      </g>
+    </svg>
+    La Cafea
+  </div>
+  <div class="tagline">Lucruri bune de citit, la o cafea</div>
+  <div class="cats">
+    <span>Actualitate</span><span>Fashion</span><span>Casă și grădină</span><span>Horoscop</span><span>Tech</span><span>Rețete</span>
+  </div>
+</body>
+</html>
