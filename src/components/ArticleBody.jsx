@@ -30,13 +30,20 @@ export default function ArticleBody({ body }) {
   const blocks = body.split(/\n\s*\n/).map((b) => b.trim()).filter(Boolean);
   const every = SITE.adEveryNParagraphs;
   let paragraphs = 0;
+  let adDue = false;
 
   return (
     <div className="article-body">
       {blocks.map((block, i) => {
         const el = renderBlock(block, i);
-        if (el.type === 'p') paragraphs++;
-        const showAd = el.type === 'p' && paragraphs % every === 0 && i < blocks.length - 2;
+        if (el.type === 'p') {
+          paragraphs++;
+          if (paragraphs % every === 0) adDue = true;
+        }
+        // Reclama nu se pune după un paragraf care anunță o listă („...:”),
+        // ca să nu despartă textul de lista lui; se mută la următorul paragraf.
+        const showAd = adDue && el.type === 'p' && !/:\**$/.test(block) && i < blocks.length - 2;
+        if (showAd) adDue = false;
         return (
           <Fragment key={i}>
             {el}
