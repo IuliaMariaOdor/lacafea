@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<!--
+  Sigla site-ului în format lat (5:1), pentru locurile care cer o imagine PNG
+  (de exemplu mesajul de consimțământ din Google AdSense).
+  Se generează în public/logo-lacafea.png cu: npm run logo
+-->
+<html lang="ro">
+<head>
+<meta charset="UTF-8" />
+<style>
+  @font-face { font-family: 'Playfair Display'; font-weight: 800; src: url('../node_modules/@fontsource/playfair-display/files/playfair-display-latin-800-normal.woff2') format('woff2'); }
+
+  html, body { margin: 0; width: 1000px; height: 200px; overflow: hidden; }
+  body {
+    background: #ffffff;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .name {
+    display: flex; align-items: center; gap: 22px;
+    font-family: 'Playfair Display', serif; font-weight: 800; font-size: 118px; line-height: 1;
+    color: #c2185b;
+    transform: translateY(-4px);
+  }
+  .name svg { width: 128px; height: 128px; flex-shrink: 0; transform: translateY(-6px); }
+</style>
+</head>
+<body>
+  <div class="name">
+    <svg viewBox="0 0 48 48" aria-hidden="true">
+      <g fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M8 20h24v10a10 10 0 0 1-10 10h-4A10 10 0 0 1 8 30z" />
+        <path d="M32 23h3a5 5 0 0 1 0 10h-3" />
+        <path d="M15 6c-2 3 2 5 0 8M23 6c-2 3 2 5 0 8" />
+      </g>
+    </svg>
+    La Cafea
+  </div>
+</body>
+</html>

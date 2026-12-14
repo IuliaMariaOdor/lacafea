@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<!--
+  Fotografia de copertă pentru pagina de Facebook (1640×624, adică de 2 ori 820×312).
+  Pe telefon, Facebook taie marginile din stânga și din dreapta, așa că tot textul
+  stă în zona din mijloc, lată de aproximativ 1100 px.
+  Se generează în public/coperta-facebook.png cu: npm run logo
+-->
+<html lang="ro">
+<head>
+<meta charset="UTF-8" />
+<style>
+  @font-face { font-family: 'Playfair Display'; font-weight: 800; src: url('../node_modules/@fontsource/playfair-display/files/playfair-display-latin-800-normal.woff2') format('woff2'); }
+  @font-face { font-family: 'Playfair Display'; font-weight: 800; src: url('../node_modules/@fontsource/playfair-display/files/playfair-display-latin-ext-800-normal.woff2') format('woff2'); unicode-range: U+0100-024F, U+0259, U+1E00-1EFF; }
+  @font-face { font-family: 'Inter'; font-weight: 600; src: url('../node_modules/@fontsource/inter/files/inter-latin-600-normal.woff2') format('woff2'); }
+  @font-face { font-family: 'Inter'; font-weight: 600; src: url('../node_modules/@fontsource/inter/files/inter-latin-ext-600-normal.woff2') format('woff2'); unicode-range: U+0100-024F, U+0259, U+1E00-1EFF; }
+
+  html, body { margin: 0; width: 1640px; height: 624px; overflow: hidden; }
+  body {
+    background: #f7f6f4;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    font-family: 'Inter', sans-serif; color: #1d1d1f;
+    position: relative;
+  }
+  /* ceșcuțe decorative, discrete, în colțuri (pe telefon se taie, nu contează) */
+  .deco { position: absolute; color: #c2185b; opacity: .09; }
+  .deco svg { width: 100%; height: 100%; }
+  .d1 { width: 300px; height: 300px; left: 40px; top: 40px; transform: rotate(-12deg); }
+  .d2 { width: 260px; height: 260px; right: 50px; bottom: 30px; transform: rotate(10deg); }
+  .bar { position: absolute; left: 0; right: 0; bottom: 0; height: 16px; background: #c2185b; }
+
+  .headline {
+    font-family: 'Playfair Display', serif; font-weight: 800; font-size: 84px; line-height: 1.1;
+    color: #1d1d1f; text-align: center;
+  }
+  .headline em { font-style: normal; color: #c2185b; }
+  .cats { margin-top: 44px; display: flex; gap: 12px; }
+  .cats span {
+    font-size: 26px; font-weight: 600; color: #c2185b;
+    border: 2px solid #e8b9cc; border-radius: 999px; padding: 8px 20px; background: #fff;
+  }
+  .url { margin-top: 36px; font-size: 30px; font-weight: 600; color: #6b6b70; letter-spacing: .02em; }
+</style>
+</head>
+<body>
+  <div class="deco d1"><svg viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M8 20h24v10a10 10 0 0 1-10 10h-4A10 10 0 0 1 8 30z"/><path d="M32 23h3a5 5 0 0 1 0 10h-3"/><path d="M15 6c-2 3 2 5 0 8M23 6c-2 3 2 5 0 8"/></g></svg></div>
+  <div class="deco d2"><svg viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M8 20h24v10a10 10 0 0 1-10 10h-4A10 10 0 0 1 8 30z"/><path d="M32 23h3a5 5 0 0 1 0 10h-3"/><path d="M15 6c-2 3 2 5 0 8M23 6c-2 3 2 5 0 8"/></g></svg></div>
+
+  <div class="headline">Lucruri bune de citit,<br><em>la o cafea</em></div>
+  <div class="cats">
+    <span>Actualitate</span><span>Fashion</span><span>Casă și grădină</span><span>Horoscop</span><span>Tech</span><span>Rețete</span>
+  </div>
+  <div class="url">www.lacafea.com</div>
+  <div class="bar"></div>
+</body>
+</html>

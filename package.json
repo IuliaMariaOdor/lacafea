@@ -8,7 +8,8 @@
     "build": "vite build && node scripts/prerender.js",
     "preview": "vite preview",
     "og-image": "node scripts/og-image.js",
-    "poze": "node scripts/poze.js"
+    "poze": "node scripts/poze.js",
+    "logo": "node scripts/logo.js"
   },
   "dependencies": {
     "@fontsource/inter": "^5.3.1",
