@@ -1,11 +1,13 @@
 ---
-titlu: Horoscopul săptămânii: ce aduc astrele fiecărei zodii
+titlu: Horoscopul săptămânii 7–13 decembrie 2026: ce aduc astrele fiecărei zodii
 imagine: /images/horoscop-saptamanal.webp
 credit_foto: Olena Bohovyk / Unsplash
 data: 2026-12-11
-descriere: Previziuni pentru dragoste, bani și sănătate. Află ce te așteaptă în această săptămână, în funcție de zodia ta.
+descriere: Previziunile pentru săptămâna 7–13 decembrie 2026: dragoste, bani și stare de spirit pentru fiecare zodie.
 ---
-O nouă săptămână începe, iar astrele au mesaje speciale pentru fiecare dintre noi. Iată ce trebuie să știi despre dragoste, bani și starea de spirit.
+> Acesta este horoscopul săptămânii trecute (7–13 decembrie 2026). Horoscopul pentru săptămâna aceasta, 14–20 decembrie, îl găsești în categoria Horoscop.
+
+Săptămâna 7–13 decembrie vine cu mesaje speciale de la astre pentru fiecare dintre noi. Iată ce trebuie să știi despre dragoste, bani și starea de spirit.
 
 ## Berbec
 
