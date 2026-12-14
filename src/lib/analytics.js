@@ -92,20 +92,40 @@ let googleCmpPromise = null;
 
 export function detectGoogleConsent(timeoutMs = 4000) {
   if (googleCmpPromise) return googleCmpPromise;
+  // Rezultat: true = de consimțământ se ocupă mesajul Google; false = afișăm bannerul nostru.
+  // Sistemul Google poate fi încărcat fără să arate mesajul (de ex. înainte de aprobarea
+  // contului AdSense). Îl folosim doar dacă mesajul e vizibil sau dacă vizitatorul a răspuns deja la el.
   googleCmpPromise = new Promise((resolve) => {
     const start = Date.now();
+    let done = false;
+    const finish = (v) => { if (!done) { done = true; resolve(v); } };
+
+    const onTcData = (tcData, success) => {
+      if (!success || !tcData) return;
+      const decided = tcData.gdprApplies === false
+        || (Boolean(tcData.tcString) && (tcData.eventStatus === 'tcloaded' || tcData.eventStatus === 'useractioncomplete'));
+      if (!decided) return;
+      const granted = tcData.gdprApplies === false
+        || Boolean(tcData.purpose?.consents?.[1] && tcData.vendor?.consents?.[GOOGLE_VENDOR_ID]);
+      if (granted !== hasConsent()) setConsent(granted);
+      finish(true);
+    };
+
+    const waitForCmp = () => {
+      window.__tcfapi('ping', 2, (p) => {
+        if (done) return;
+        if (p && p.displayStatus === 'visible') return finish(true);
+        if (Date.now() - start > timeoutMs) return finish(false);
+        setTimeout(waitForCmp, 250);
+      });
+    };
+
     const check = () => {
       if (typeof window.__tcfapi === 'function') {
-        window.__tcfapi('addEventListener', 2, (tcData, success) => {
-          if (!success || !tcData) return;
-          if (tcData.eventStatus !== 'tcloaded' && tcData.eventStatus !== 'useractioncomplete') return;
-          const granted = tcData.gdprApplies === false
-            || Boolean(tcData.purpose?.consents?.[1] && tcData.vendor?.consents?.[GOOGLE_VENDOR_ID]);
-          if (granted !== hasConsent()) setConsent(granted);
-        });
-        resolve(true);
+        window.__tcfapi('addEventListener', 2, onTcData);
+        waitForCmp();
       } else if (Date.now() - start > timeoutMs) {
-        resolve(false);
+        finish(false);
       } else {
         setTimeout(check, 250);
       }
