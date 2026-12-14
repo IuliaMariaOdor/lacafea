@@ -17,7 +17,7 @@ export const SITE = {
     address: 'Armeniș nr. 6, Moșnița Nouă, județul Timiș',
   },
 
-  facebookPage: 'https://www.facebook.com/',
+  facebookPage: 'https://www.facebook.com/profile.php?id=61597246509883',
   contactEmail: 'contact@lacafea.com',
 
   // ---------------- STATISTICI (Google Analytics 4) ----------------
