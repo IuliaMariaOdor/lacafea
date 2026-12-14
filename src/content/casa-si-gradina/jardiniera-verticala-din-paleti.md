@@ -1,6 +1,6 @@
 ---
 titlu: Cum îți construiești singur o jardinieră verticală din paleți, în 7 pași
-imagine: /images/jardiniera-verticala-din-paleti.jpg
+imagine: /images/jardiniera-verticala-din-paleti.webp
 credit_foto: Daniel Funes Fuentes / Unsplash
 data: 2026-12-14
 descriere: Tutorial pas cu pas pentru o grădină verticală din paleți pe balcon sau terasă: ce palet alegi, cum îl căptușești și ce plante pui.

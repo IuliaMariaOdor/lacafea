@@ -1,6 +1,6 @@
 ---
 titlu: 8 plante de apartament aproape indestructibile, care supraviețuiesc chiar dacă uiți să le uzi
-imagine: /images/plante-de-apartament-rezistente.jpg
+imagine: /images/plante-de-apartament-rezistente.webp
 credit_foto: Lucas Dalamarta / Unsplash
 data: 2026-12-14
 descriere: Plante pentru începători și oameni ocupați, care rezistă la secetă. Cu sfaturi scurte de îngrijire și ce să știi dacă ai animale.

@@ -1,6 +1,6 @@
 ---
 titlu: Cadoul perfect de Crăciun pentru fiecare zodie
-imagine: /images/cadouri-de-craciun-dupa-zodie.jpg
+imagine: /images/cadouri-de-craciun-dupa-zodie.webp
 credit_foto: Stanislav Rozhkov / Unsplash
 data: 2026-12-05
 descriere: Nu știi ce să le cumperi celor dragi? Iată idei de cadouri potrivite cu personalitatea fiecărei zodii.

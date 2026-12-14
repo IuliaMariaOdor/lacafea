@@ -1,6 +1,6 @@
 ---
 titlu: 9 setări de pe telefon care îți prelungesc viața bateriei
-imagine: /images/setari-telefon-baterie.jpg
+imagine: /images/setari-telefon-baterie.webp
 credit_foto: Andreas Haslinger / Unsplash
 data: 2026-12-09
 descriere: Telefonul se descarcă înainte de seară? Câteva setări simple, pe Android și iPhone, îți pot aduce ore în plus.

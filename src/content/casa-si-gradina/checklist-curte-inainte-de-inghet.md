@@ -1,6 +1,6 @@
 ---
 titlu: Checklist-ul complet: 12 lucruri pe care să le faci în curte înainte de gerul serios
-imagine: /images/checklist-curte-inainte-de-inghet.jpg
+imagine: /images/checklist-curte-inainte-de-inghet.webp
 credit_foto: T / Unsplash
 data: 2026-12-14
 descriere: De la golirea robinetelor exterioare până la protejarea mobilierului de grădină: lista pas cu pas care îți scutește curtea de stricăciuni la iarnă.

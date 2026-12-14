@@ -1,6 +1,6 @@
 ---
 titlu: Cum recunoști mesajele false de tip „coletul tău a fost reținut”
-imagine: /images/cum-recunosti-mesajele-de-tip-teapa.jpg
+imagine: /images/cum-recunosti-mesajele-de-tip-teapa.webp
 credit_foto: Brett Wharton / Unsplash
 data: 2026-12-03
 descriere: În perioada sărbătorilor cresc tentativele de fraudă prin SMS și e-mail. Iată semnele care trădează un mesaj fals.

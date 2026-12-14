@@ -1,6 +1,6 @@
 ---
 titlu: Cum îți pregătești gazonul și plantele perene pentru iarnă ca un profesionist: 8 pași
-imagine: /images/gazon-si-plante-perene-pregatite-de-iarna.jpg
+imagine: /images/gazon-si-plante-perene-pregatite-de-iarna.webp
 credit_foto: David Todd McCarty / Unsplash
 data: 2026-12-14
 descriere: Ultima tundere, îngrășământul potrivit, mulcirea și protejarea trandafirilor: ce faci acum ca grădina să pornească în forță în primăvară.

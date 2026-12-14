@@ -15,8 +15,10 @@
 3. Completează titlul, imaginea și data, apoi scrie textul.
 4. Gata. Articolul apare automat pe prima pagină, în categorie, în „Citește și”, în sitemap și cu reclame inserate automat în text.
 
-Pozele: pune-le în `public/images/` (de preferat .jpg sau .webp, lățime 1200px, format 16:9, sub 200 KB)
-și scrie în articol `imagine: /images/numele-pozei.jpg`.
+Pozele: pune-le în `public/images/` (.jpg sau .png, de preferat format 16:9) și scrie în articol
+`imagine: /images/numele-pozei.jpg`. Apoi rulează `npm run poze`: poza devine WebP (cam de două ori
+mai mică), e micșorată la 1200px lățime, iar articolul e actualizat automat cu `.webp`.
+Pentru Facebook și WhatsApp, la build se face automat și o copie JPG de 1200×630 (nu trebuie să faci nimic).
 Folosește doar poze proprii sau gratuite de pe Unsplash ori Pexels (nu din Google Images – sunt protejate
 de drepturi de autor). Pe Unsplash, evită pozele marcate „Unsplash+” (sunt plătite).
 Scrie autorul în rândul `credit_foto: Numele fotografului / Unsplash` – apare sub poza din articol.

@@ -1,6 +1,6 @@
 ---
 titlu: Cum îți pregătești mașina pentru drumurile de iarnă: lista completă
-imagine: /images/cum-pregatesti-masina-de-iarna.jpg
+imagine: /images/cum-pregatesti-masina-de-iarna.webp
 credit_foto: Oleg Bilyk / Unsplash
 data: 2026-12-06
 descriere: Anvelope, baterie, lichide și trusa de urgență. Tot ce trebuie să verifici înainte de a pleca la drum pe vreme rece.

@@ -1,6 +1,6 @@
 ---
 titlu: 10 trucuri geniale de organizare pentru o bucătărie mică
-imagine: /images/organizare-bucatarie-mica.jpg
+imagine: /images/organizare-bucatarie-mica.webp
 credit_foto: Odiseo Castrejon / Unsplash
 data: 2026-12-14
 descriere: Depozitare pe verticală, organizatoare ascunse și un blat liber: idei ieftine care fac o bucătărie mică să pară de două ori mai mare.

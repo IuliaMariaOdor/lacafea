@@ -1,6 +1,6 @@
 ---
 titlu: 9 trucuri prin care reduci factura la încălzire cu până la 20%, fără renovări
-imagine: /images/trucuri-reduci-factura-la-incalzire.jpg
+imagine: /images/trucuri-reduci-factura-la-incalzire.webp
 credit_foto: Julian Hochgesang / Unsplash
 data: 2026-12-14
 descriere: Garnituri la ferestre, calorifere aerisite, draperii groase și termostatul setat corect: idei ieftine care se simt în factură încă de luna aceasta.

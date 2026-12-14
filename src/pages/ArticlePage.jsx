@@ -1,3 +1,4 @@
+import { useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { getCategory } from '../config/categories.js';
 import { getArticle, getRelated, ARTICLES, articleUrl, formatDate } from '../lib/content.js';
@@ -13,9 +14,24 @@ import NotFound from './NotFound.jsx';
  * Fiecare articol nou folosește automat aceeași structură:
  * categorie → titlu → dată → imagine → text (cu reclame) → distribuire → "Citește și".
  */
+// Textul articolului se descarcă separat (vezi src/lib/content.js), doar pentru articolul deschis.
+function useArticleBody(article) {
+  const [loaded, setLoaded] = useState({ article: null, body: '' });
+  useEffect(() => {
+    if (!article) return;
+    let cancelled = false;
+    article.loadBody().then((body) => {
+      if (!cancelled) setLoaded({ article, body });
+    });
+    return () => { cancelled = true; };
+  }, [article]);
+  return loaded.article === article ? loaded.body : null;
+}
+
 export default function ArticlePage() {
   const { category, slug } = useParams();
   const article = getArticle(category, slug);
+  const body = useArticleBody(article);
   useSeo({ title: article?.title, description: article?.description, image: article?.image });
   if (!article) return <NotFound />;
 
@@ -36,7 +52,9 @@ export default function ArticlePage() {
           {article.imageCredit && <figcaption>Foto: {article.imageCredit}</figcaption>}
         </figure>
 
-        <ArticleBody body={article.body} />
+        {body === null
+          ? <div className="article-body article-loading" aria-busy="true" />
+          : <ArticleBody body={body} />}
 
         <ShareButtons title={article.title} />
 

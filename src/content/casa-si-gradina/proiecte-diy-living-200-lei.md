@@ -1,6 +1,6 @@
 ---
 titlu: 5 proiecte DIY de weekend care îți transformă livingul cu mai puțin de 200 de lei
-imagine: /images/proiecte-diy-living-200-lei.jpg
+imagine: /images/proiecte-diy-living-200-lei.webp
 credit_foto: Karl Solano / Unsplash
 data: 2026-12-14
 descriere: O măsuță revopsită, un raft plutitor, perne noi și un perete cu tablouri: idei simple, cu buget mic, pe care le termini într-un weekend.

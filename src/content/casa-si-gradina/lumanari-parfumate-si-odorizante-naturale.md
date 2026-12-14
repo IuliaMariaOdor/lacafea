@@ -1,6 +1,6 @@
 ---
 titlu: Ghid DIY: cum îți faci lumânări parfumate și 4 odorizante naturale pentru iarnă
-imagine: /images/lumanari-parfumate-si-odorizante-naturale.jpg
+imagine: /images/lumanari-parfumate-si-odorizante-naturale.webp
 credit_foto: Rebecca Peterson-Hall / Unsplash
 data: 2026-12-14
 descriere: Rețete simple cu ceară de soia, uleiuri esențiale, scorțișoară și portocală uscată, pentru o casă care miroase a sărbători și a cafea bună.

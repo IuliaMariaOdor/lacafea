@@ -1,17 +1,16 @@
-import { parseArticle, makeExcerpt, readingTime, isPublished } from './frontmatter.js';
+import { parseArticle, isPublished } from './frontmatter.js';
 import { getCategory } from '../config/categories.js';
 
-// Încarcă automat TOATE fișierele .md din src/content/<categorie>/
-const files = import.meta.glob('../content/*/*.md', {
-  query: '?raw',
-  import: 'default',
-  eager: true,
-});
+// Găsește automat TOATE fișierele .md din src/content/<categorie>/.
+// - "metas": doar antetul fiecărui articol (titlu, poză, dată...), inclus direct în site.
+//   Vezi pluginul "article-meta" din vite.config.js.
+// - "bodies": textul complet, descărcat separat, doar când cititorul deschide articolul.
+const metas = import.meta.glob('../content/*/*.md', { query: '?meta', import: 'default', eager: true });
+const bodies = import.meta.glob('../content/*/*.md', { query: '?raw', import: 'default' });
 
-export const ARTICLES = Object.entries(files)
-  .map(([path, raw]) => {
+export const ARTICLES = Object.entries(metas)
+  .map(([path, { meta, excerpt, readingTime }]) => {
     const [, category, file] = path.match(/content\/([^/]+)\/([^/]+)\.md$/);
-    const { meta, body } = parseArticle(raw);
     if (!getCategory(category) || !isPublished(meta)) return null;
     return {
       slug: file,
@@ -20,9 +19,9 @@ export const ARTICLES = Object.entries(files)
       image: meta.imagine || '',
       imageCredit: meta.credit_foto || '',
       date: meta.data || '',
-      description: meta.descriere || makeExcerpt(body),
-      readingTime: readingTime(body),
-      body,
+      description: meta.descriere || excerpt,
+      readingTime,
+      loadBody: () => bodies[path]().then((raw) => parseArticle(raw).body),
     };
   })
   .filter(Boolean)

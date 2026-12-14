@@ -1,6 +1,6 @@
 ---
 titlu: Cum scapi de condens și mucegai în sezonul rece: 7 soluții care chiar funcționează
-imagine: /images/condens-si-mucegai-solutii.jpg
+imagine: /images/condens-si-mucegai-solutii.webp
 credit_foto: moollyem / Unsplash
 data: 2026-12-14
 descriere: Geamuri aburite dimineața și pete negre în colțuri? Află de unde vin și cum le elimini cu aerisire corectă, soluții naturale sau un dezumidificator.

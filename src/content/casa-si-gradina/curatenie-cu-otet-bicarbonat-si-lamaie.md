@@ -1,6 +1,6 @@
 ---
 titlu: Curățenie din cămară: cum cureți toată casa doar cu oțet, bicarbonat și lămâie
-imagine: /images/curatenie-cu-otet-bicarbonat-si-lamaie.jpg
+imagine: /images/curatenie-cu-otet-bicarbonat-si-lamaie.webp
 credit_foto: Vladimir Gladkov / Unsplash
 data: 2026-12-14
 descriere: Trei rețete de bază și un ghid cameră cu cameră pentru o casă curată fără detergenți scumpi, plus suprafețele pe care nu ai voie să le folosești.

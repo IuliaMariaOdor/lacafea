@@ -7,6 +7,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import sharp from 'sharp';
 import { parseArticle, makeExcerpt, isPublished } from '../src/lib/frontmatter.js';
 import { SITE } from '../src/config/site.js';
 import { CATEGORIES } from '../src/config/categories.js';
@@ -26,7 +27,22 @@ const adsTag = SITE.adsense.client
   ? `<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${SITE.adsense.client}" crossorigin="anonymous" data-adsense="1"></script>`
   : '';
 
+// Pozele articolelor sunt în WebP, pe care Facebook și WhatsApp nu le afișează sigur în previzualizări.
+// Pentru distribuire, facem din fiecare o copie JPG de 1200×630 (formatul recomandat de Facebook),
+// direct în dist/og/ – deci nu ajung în git.
+async function shareImage(imagine, category, slug) {
+  if (!imagine || !imagine.startsWith('/')) return imagine;
+  const src = path.join(root, 'public', imagine);
+  if (!fs.existsSync(src)) return imagine;
+  const out = `/og/${category}/${slug}.jpg`;
+  fs.mkdirSync(path.join(dist, 'og', category), { recursive: true });
+  await sharp(src).resize(1200, 630, { fit: 'cover', position: 'attention' }).jpeg({ quality: 80, mozjpeg: true }).toFile(path.join(dist, out));
+  return out;
+}
+
 function page({ urlPath, title, description, image, type = 'website', jsonLd }) {
+  // Dimensiunea e cunoscută pentru imaginea implicită și pentru copiile din /og/
+  const sized = !image || image.startsWith('/og/');
   const fullTitle = title ? `${title} | ${SITE.name}` : `${SITE.name} – ${SITE.tagline}`;
   const url = SITE.url + urlPath;
   const meta = [
@@ -40,8 +56,8 @@ function page({ urlPath, title, description, image, type = 'website', jsonLd }) 
     `<meta property="og:url" content="${esc(url)}" />`,
     `<meta property="og:locale" content="ro_RO" />`,
     `<meta property="og:image" content="${esc(abs(image || DEFAULT_IMAGE))}" />`,
-    !image && `<meta property="og:image:width" content="1200" />`,
-    !image && `<meta property="og:image:height" content="630" />`,
+    sized && `<meta property="og:image:width" content="1200" />`,
+    sized && `<meta property="og:image:height" content="630" />`,
     `<meta name="twitter:card" content="summary_large_image" />`,
     jsonLd && `<script type="application/ld+json">${JSON.stringify(jsonLd).replace(/</g, '\\u003c')}</script>`,
   ].filter(Boolean).join('\n    ');
@@ -85,7 +101,7 @@ for (const cat of CATEGORIES) {
       urlPath,
       title: meta.titlu,
       description,
-      image: meta.imagine,
+      image: await shareImage(meta.imagine, cat.slug, slug),
       type: 'article',
       jsonLd: {
         '@context': 'https://schema.org',

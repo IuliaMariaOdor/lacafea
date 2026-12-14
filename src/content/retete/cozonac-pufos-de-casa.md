@@ -1,6 +1,6 @@
 ---
 titlu: Cozonac pufos de casă: trucurile bunicii pentru un aluat perfect
-imagine: /images/cozonac-pufos-de-casa.jpg
+imagine: /images/cozonac-pufos-de-casa.webp
 credit_foto: Diego Arenas de Rodrigo / Unsplash
 data: 2026-12-08
 descriere: Cum faci cozonac pufos, cu miez care se rupe în fâșii, fără să dai greș. Ingrediente, pași și greșelile de evitat.

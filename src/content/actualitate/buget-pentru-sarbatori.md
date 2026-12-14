@@ -1,6 +1,6 @@
 ---
 titlu: Cum faci un buget pentru sărbători și eviți datoriile din ianuarie
-imagine: /images/buget-pentru-sarbatori.jpg
+imagine: /images/buget-pentru-sarbatori.webp
 credit_foto: Marek Studzinski / Unsplash
 data: 2026-12-01
 descriere: Cadouri, mâncare, călătorii: cheltuielile de sărbători se adună rapid. Un plan simplu te ajută să te bucuri fără stres financiar.
