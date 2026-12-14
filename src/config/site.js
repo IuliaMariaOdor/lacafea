@@ -24,7 +24,7 @@ export const SITE = {
   // Pune aici ID-ul de măsurare din Google Analytics (Admin → Fluxuri de date → web),
   // de forma 'G-XXXXXXXXXX'. Cât timp e gol, nu se trimite nimic.
   analytics: {
-    measurementId: '',
+    measurementId: 'G-C8FQM9G3NQ',
     trackInDev: false, // true = măsoară și când rulezi site-ul local (pentru teste)
   },
 
