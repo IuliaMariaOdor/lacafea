@@ -53,13 +53,13 @@ export function privacyPolicy() {
       ] },
       'Aceste date nu sunt anonime: nu conțin numele sau e-mailul tău, dar identificatorul din cookie permite recunoașterea aceluiași browser de la o vizită la alta. De aceea sunt date personale (pseudonimizate) și le prelucrăm doar cu acordul tău. Noi vedem doar rapoarte statistice cumulate și nu încercăm să identificăm persoane.',
       'Temei legal: consimțământul tău (art. 6 alin. (1) lit. a) GDPR și art. 4 din Legea nr. 506/2004). Datele detaliate sunt păstrate în Google Analytics 2 luni, după care rămân doar statisticile cumulate.',
-      'Îți poți retrage acordul oricând, din linkul „Setări cookie-uri” din subsolul paginii, apăsând „Refuz”. Măsurarea se oprește imediat, iar cookie-urile Google Analytics sunt șterse. Retragerea acordului nu afectează prelucrarea făcută înainte de retragere.',
+      'Îți poți retrage acordul oricând, din linkul „Setări cookie-uri” din subsolul paginii, apăsând „Refuz” (sau „Nu consimt”, în mesajul de consimțământ afișat de Google). Măsurarea se oprește imediat, iar cookie-urile Google Analytics sunt șterse. Retragerea acordului nu afectează prelucrarea făcută înainte de retragere.',
     ] : []),
 
     ...(ads ? [
       { h: `${analytics ? '2.5' : '2.4'}. Reclame (Google AdSense)` },
       'Site-ul afișează reclame prin Google AdSense, furnizat de Google Ireland Limited. Reclamele sunt marcate cu eticheta „Publicitate”.',
-      'Cu acordul tău, Google și partenerii săi folosesc cookie-uri și identificatori ca să afișeze reclame potrivite intereselor tale, pe baza vizitelor tale pe acest site și pe alte site-uri, și ca să măsoare eficiența reclamelor. Dacă nu îți dai acordul, Google poate afișa reclame nepersonalizate, care folosesc doar informații generale, precum pagina citită și localizarea aproximativă.',
+      'Acordul pentru reclame îl dai (sau îl refuzi) în mesajul de consimțământ afișat de Google la prima vizită. Cu acordul tău, Google și partenerii săi folosesc cookie-uri și identificatori ca să afișeze reclame potrivite intereselor tale, pe baza vizitelor tale pe acest site și pe alte site-uri, și ca să măsoare eficiența reclamelor. Dacă nu îți dai acordul, Google poate afișa reclame nepersonalizate, care folosesc doar informații generale, precum pagina citită și localizarea aproximativă.',
       'Pentru reclame, Google acționează ca operator independent. Detalii despre modul în care Google folosește datele: policies.google.com/technologies/partner-sites. Poți dezactiva reclamele personalizate din adssettings.google.com.',
       'Temei legal: consimțământul tău (art. 6 alin. (1) lit. a) GDPR și art. 4 din Legea nr. 506/2004). Îți poți retrage acordul oricând, din „Setări cookie-uri”.',
     ] : []),

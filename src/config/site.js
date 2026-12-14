@@ -29,8 +29,9 @@ export const SITE = {
   },
 
   // Bannerul propriu de acord pentru cookie-uri (GDPR).
-  // Când activezi în AdSense mesajul de consimțământ al Google, pune false
-  // ca să nu apară două bannere.
+  // Se afișează doar dacă pe site NU apare mesajul de consimțământ al Google (din AdSense →
+  // Confidențialitate și mesaje). Când mesajul Google e publicat, el îl înlocuiește automat.
+  // Lasă true: altfel Google Analytics nu mai primește niciodată acordul.
   ownCookieBanner: true,
 
   // ---------------- RECLAME (Google AdSense) ----------------
@@ -41,10 +42,10 @@ export const SITE = {
   adsense: {
     client: 'ca-pub-4598485140430994',
     slots: {
-      top: '',       // sub meniu, pe toate paginile
-      inArticle: '', // în textul articolelor
-      sidebar: '',   // coloana din dreapta (desktop)
-      feed: '',      // între secțiuni pe prima pagină și în liste
+      top: '3103474667',       // sub meniu, pe toate paginile
+      inArticle: '8523497313', // în textul articolelor
+      sidebar: '9306609296',   // coloana din dreapta (desktop)
+      feed: '5367364282',      // între secțiuni pe prima pagină și în liste
     },
   },
 

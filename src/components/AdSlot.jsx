@@ -1,4 +1,4 @@
-import { useEffect } from 'react';
+import { useEffect, useRef } from 'react';
 import { useLocation } from 'react-router-dom';
 import { SITE } from '../config/site.js';
 
@@ -22,10 +22,13 @@ export default function AdSlot({ slot, variant = 'default' }) {
   const client = SITE.adsense.client;
   const slotId = SITE.adsense.slots[slot];
   const active = Boolean(client && slotId);
+  const ref = useRef(null);
 
   useEffect(() => {
     if (!active) return;
     loadAdsenseScript(client);
+    // Locurile ascunse (de ex. coloana din dreapta pe telefon) au lățimea 0: nu cerem reclamă pentru ele.
+    if (!ref.current || ref.current.offsetWidth === 0) return;
     try {
       (window.adsbygoogle = window.adsbygoogle || []).push({});
     } catch {
@@ -43,6 +46,7 @@ export default function AdSlot({ slot, variant = 'default' }) {
     <div className={`ad ad-${variant}`}>
       <span className="ad-label">Publicitate</span>
       <ins
+        ref={ref}
         key={pathname}
         className="adsbygoogle"
         style={{ display: 'block' }}

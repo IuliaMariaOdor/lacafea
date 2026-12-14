@@ -82,6 +82,46 @@ export function setConsent(granted) {
   }
 }
 
+// ---- Mesajul de consimțământ al Google (AdSense → Confidențialitate și mesaje) ----
+// Când e publicat, Google afișează propriul banner (certificat IAB TCF) și pune pe pagină
+// funcția window.__tcfapi. Atunci nu mai arătăm bannerul nostru: preluăm alegerea făcută
+// în mesajul Google și pornim sau oprim Google Analytics în funcție de ea.
+const GOOGLE_VENDOR_ID = 755; // „Google Advertising Products” în lista IAB
+
+let googleCmpPromise = null;
+
+export function detectGoogleConsent(timeoutMs = 4000) {
+  if (googleCmpPromise) return googleCmpPromise;
+  googleCmpPromise = new Promise((resolve) => {
+    const start = Date.now();
+    const check = () => {
+      if (typeof window.__tcfapi === 'function') {
+        window.__tcfapi('addEventListener', 2, (tcData, success) => {
+          if (!success || !tcData) return;
+          if (tcData.eventStatus !== 'tcloaded' && tcData.eventStatus !== 'useractioncomplete') return;
+          const granted = tcData.gdprApplies === false
+            || Boolean(tcData.purpose?.consents?.[1] && tcData.vendor?.consents?.[GOOGLE_VENDOR_ID]);
+          if (granted !== hasConsent()) setConsent(granted);
+        });
+        resolve(true);
+      } else if (Date.now() - start > timeoutMs) {
+        resolve(false);
+      } else {
+        setTimeout(check, 250);
+      }
+    };
+    check();
+  });
+  return googleCmpPromise;
+}
+
+// Redeschide mesajul Google, ca vizitatorul să își schimbe alegerea.
+export function openGoogleConsent() {
+  window.googlefc = window.googlefc || {};
+  window.googlefc.callbackQueue = window.googlefc.callbackQueue || [];
+  window.googlefc.callbackQueue.push(() => window.googlefc.showRevocationMessage());
+}
+
 export function initAnalytics() {
   if (analyticsEnabled && hasConsent()) loadAnalytics();
 }
