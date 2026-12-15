@@ -34,7 +34,11 @@ export default function AdSlot({ slot, variant = 'default' }) {
     if (!ref.current || ref.current.offsetWidth === 0) return;
     const ins = ref.current;
     try {
-      (window.adsbygoogle = window.adsbygoogle || []).push({});
+      // (în modul dev, React rulează efectul de două ori: nu cerem a doua reclamă pentru același loc)
+      if (!ins.dataset.cerut) {
+        ins.dataset.cerut = '1';
+        (window.adsbygoogle = window.adsbygoogle || []).push({});
+      }
     } catch {
       /* anunțul nu s-a putut încărca – nu blocăm pagina */
     }
