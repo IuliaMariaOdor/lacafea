@@ -72,7 +72,7 @@ button { font: inherit; cursor: pointer; }
 @media (min-width: 900px) { .ad-top { min-height: 90px; } }
 /* Spațiu fără reclamă: se strânge, dar păstrează lățimea, ca Google să poată pune reclama dacă vine mai târziu */
 /* (Google pune pe container „height: auto !important”, de aceea folosim max-height) */
-.ad.ad-empty { max-height: 0 !important; margin-top: 0; margin-bottom: 0; }
+.ad.ad-empty { max-height: 0 !important; min-height: 0 !important; margin-top: 0; margin-bottom: 0; }
 
 /* ============ Carduri articole ============ */
 .card { --accent: var(--brand); }
