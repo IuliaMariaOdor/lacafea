@@ -6,7 +6,7 @@ export const SITE = {
   name: 'La Cafea',
   tagline: 'Lucruri bune de citit, la o cafea',
   description:
-    'Articole utile despre fashion, casă și grădină, horoscop, tech, rețete și actualitate.',
+    'Articole utile despre fashion, casă și grădină, horoscop, tech, rețete, actualitate și monden.',
 
   // Adresa finală a site-ului (fără "/" la final). Folosită pentru Facebook, Google și sitemap.
   url: 'https://www.lacafea.com',

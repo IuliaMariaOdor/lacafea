@@ -1,6 +1,6 @@
 # La Cafea
 
-Site de tip revistă online (lacafea.com), cu articole din categoriile Actualitate, Fashion, Casă și grădină, Horoscop, Tech și Rețete. Construit cu React + Vite, pregătit pentru Google AdSense și Google Analytics.
+Site de tip revistă online (lacafea.com), cu articole din categoriile Actualitate, Fashion, Casă și grădină, Horoscop, Tech, Rețete și Monden. Construit cu React + Vite, pregătit pentru Google AdSense și Google Analytics.
 
 ## Pornire
 

@@ -36,6 +36,12 @@ export const CATEGORIES = [
     color: '#e65100',
     description: 'Rețete gustoase, testate și ușor de făcut acasă, pas cu pas.',
   },
+  {
+    slug: 'monden',
+    name: 'Monden',
+    color: '#c62828',
+    description: 'Vedete, emisiuni TV și povești din showbiz, pe scurt și cu sursele la vedere.',
+  },
 ];
 
 export const getCategory = (slug) => CATEGORIES.find((c) => c.slug === slug);

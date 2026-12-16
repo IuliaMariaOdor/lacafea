@@ -8,7 +8,7 @@ const PAGES = {
   despre: {
     title: 'Despre noi',
     body: [
-      `${SITE.name} este o revistă online cu articole utile și ușor de citit despre fashion, casă și grădină, horoscop, tehnologie, rețete și actualitate.`,
+      `${SITE.name} este o revistă online cu articole utile și ușor de citit despre fashion, casă și grădină, horoscop, tehnologie, rețete, actualitate și monden.`,
       'Ne dorim să oferim informații verificate, sfaturi practice și idei care să îți facă ziua mai ușoară. Fiecare articol este scris cu grijă pentru cititorii noștri.',
     ],
   },

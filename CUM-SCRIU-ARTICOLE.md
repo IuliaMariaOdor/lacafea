@@ -7,7 +7,7 @@
 
 ## Cum adaugi un articol nou (2 minute)
 1. Intră în folderul categoriei: `src/content/<categorie>/`
-   (fashion, casa-si-gradina, horoscop, tech, retete, actualitate)
+   (fashion, casa-si-gradina, horoscop, tech, retete, actualitate, monden)
 2. Copiază fișierul `ARTICOL-MODEL.md` în acel folder și redenumește-l.
    **Numele fișierului devine adresa articolului**, de ex.
    `src/content/retete/sarmale-in-foi-de-varza.md` → `www.siteul-tau.ro/retete/sarmale-in-foi-de-varza`
