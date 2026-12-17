@@ -135,6 +135,8 @@ Nu există dovezi științifice că luna nașterii ne stabilește caracterul. Pe
 
 Cu toate acestea, astfel de descrieri sunt o temă bună de discuție la o cafea cu prietenii: e amuzant să vezi cine se regăsește și cine jură că nu are nimic în comun cu luna lui.
 
+Vrei să afli și mai mult? Citește ce spune [cifra zilei în care te-ai născut](/horoscop/ce-spune-cifra-zilei-de-nastere-despre-tine) despre tine.
+
 ## Sfatul de la cafea
 
 > Trimite articolul unui prieten și întreabă-l dacă se regăsește în descrierea lunii lui. Și nu uita: articolul are rol de divertisment, iar cine ești cu adevărat hotărăști tu, nu calendarul.
