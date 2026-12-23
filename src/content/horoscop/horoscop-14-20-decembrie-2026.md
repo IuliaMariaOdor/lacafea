@@ -5,7 +5,7 @@ credit_foto: Explore with Joshua / Unsplash
 data: 2026-12-14
 descriere: Dragoste, bani și stare de spirit în ultima săptămână dinainte de solstițiu. Află ce te așteaptă și care e ziua ta cea mai bună.
 ---
-> Acesta este horoscopul pentru 14–20 decembrie 2026. Pentru săptămâna Revelionului, citește [horoscopul pentru 28 decembrie 2026 – 3 ianuarie 2027](/horoscop/horoscop-28-decembrie-2026-3-ianuarie-2027).
+> Acesta este horoscopul pentru 14–20 decembrie 2026. Pentru săptămâna Crăciunului, citește [horoscopul pentru 21–27 decembrie 2026](/horoscop/horoscop-21-27-decembrie-2026).
 
 E ultima săptămână plină înainte de sărbători și ultima în care Soarele trece prin semnul Săgetătorului. Pe 21 decembrie, odată cu solstițiul de iarnă, intră în Capricorn, iar ritmul se schimbă: de la entuziasm și planuri mari, la ordine și bilanțuri.
 
